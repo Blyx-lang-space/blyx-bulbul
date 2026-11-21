@@ -1,0 +1,57 @@
+{
+  "name": "blyx-bulbul",
+  "displayName": "Blyx Bulbul",
+  "description": "Check required and extra fields in an already parsed object.",
+  "version": "0.1.0",
+  "publisher": "RahulChaube",
+  "license": "(MIT OR Apache-2.0)",
+  "icon": "logo.png",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Snippets"
+  ],
+  "keywords": [
+    "blyx",
+    "bulbul",
+    "framework"
+  ],
+  "homepage": "https://www.blyx-lang.space/packages/bulbul",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Rahulchaube1/blyx-bulbul.git",
+    "directory": "editor"
+  },
+  "bugs": {
+    "url": "https://github.com/Rahulchaube1/blyx-bulbul/issues"
+  },
+  "extensionDependencies": [
+    "RahulChaube.blyx-language"
+  ],
+  "contributes": {
+    "snippets": [
+      {
+        "language": "blyx",
+        "path": "./snippets/framework.json"
+      }
+    ],
+    "walkthroughs": [
+      {
+        "id": "bulbul.start",
+        "title": "Get started with Bulbul",
+        "description": "Check required and extra fields in an already parsed object.",
+        "steps": [
+          {
+            "id": "run",
+            "title": "Run the Bulbul example",
+            "description": "Create an empty .blyx file, insert blyx-bulbul-demo and choose **Blyx: Run File**.\n[Open the documentation](https://www.blyx-lang.space/packages/bulbul)",
+            "media": {
+              "markdown": "walkthrough.md"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
