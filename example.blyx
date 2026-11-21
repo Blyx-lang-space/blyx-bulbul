@@ -1,0 +1,15 @@
+use bulbul;
+
+fn main() {
+    let present = [1, 9];
+    let allowed = [1, 2];
+    let required = [1, 2];
+    let closed = 1.0;
+    let result = bulbul_shape(present, allowed, required, closed);
+    if len(result) == 0 { println!("invalid"); return; }
+    let mut i = 0;
+    while i < len(result) {
+        println!(at(result, i));
+        i += 1;
+    }
+}

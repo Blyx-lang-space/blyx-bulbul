@@ -1,0 +1,95 @@
+<img src="assets/logo.png" width="112" height="112" alt="Bulbul logo">
+
+# Bulbul
+
+Check required and extra fields in an already parsed object. This Blyx workflow framework is part of the validation and configuration collection.
+
+Rejecting unknown fields and enforcing required fields are independent policy choices. Return both diagnostics in one pass through the workflow. [JSON Schema, object properties](https://json-schema.org/understanding-json-schema/reference/object)
+
+## Install and run
+
+Install [Blyx 0.2.1](https://www.blyx-lang.space/download) with a Rust toolchain and host linker for native builds.
+
+```sh
+git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-bulbul.git
+cd blyx-bulbul
+blyxc native-run example.blyx
+blyxc native-run tests.blyx
+```
+
+[Run the editable browser example](https://www.blyx-lang.space/play?example=package-bulbul) · [Package page](https://www.blyx-lang.space/packages/bulbul) · [Handbook](https://doc.blyx-lang.space/guide/bulbul)
+
+## Import the module
+
+Run this in the directory containing your application's entry file.
+
+```sh
+git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-bulbul.git vendor/bulbul
+```
+
+```blyx
+use vendor::bulbul::bulbul;
+
+fn main() {
+    let present = [1, 9];
+    let allowed = [1, 2];
+    let required = [1, 2];
+    let closed = 1.0;
+    let result = bulbul_shape(present, allowed, required, closed);
+    if len(result) == 0 { println!("invalid"); return; }
+    let mut i = 0;
+    while i < len(result) {
+        println!(at(result, i));
+        i += 1;
+    }
+}
+```
+
+Expected output
+
+```text
+0
+1
+1
+2
+```
+
+## API
+
+`bulbul_shape(present, allowed, required, closed)`
+
+Returns [accepted, missing count, extra count, first missing ID]. Use an explicit field-name-to-ID map. Closed mode rejects extra fields; required IDs must be in the declared allowed set. Invalid arguments and nonfinite results return an empty vector. Integers carried in numeric vectors use the exact range from −(2^53−1) to 2^53−1.
+
+| Argument | Domain |
+| --- | --- |
+| present | Vector of values, each a nonnegative exact integer |
+| allowed | Vector of values, each a nonnegative exact integer |
+| required | Vector of values, each a nonnegative exact integer |
+| closed | A nonnegative exact integer |
+
+## Run the command-line project
+
+Run the example with your own numbers. Vector arguments accept up to 16 comma-separated entries; use `[]` for an empty vector. The imported API accepts longer vectors. Invalid arguments return a nonzero exit status.
+
+```sh
+blyxc native-run project.blyx -- "1,9" "1,2" "1,2" 1
+```
+
+## Libraries
+
+- [AllowFields](https://github.com/Rahulchaube1/blyx-allowfields/tree/v0.1.0) — Find unrecognized fields after mapping schema keys to stable IDs.
+- [RequiredSet](https://github.com/Rahulchaube1/blyx-requiredset/tree/v0.1.0) — Find missing unique required keys in an object shape.
+
+This release includes identical copies of both library modules so a tagged clone can build offline.
+
+## Verification and contributions
+
+The regression suite in [tests.blyx](tests.blyx) checks the example, boundary cases and invalid inputs. Include a short reproducer and your compiler version in [an issue](https://github.com/Rahulchaube1/blyx-bulbul/issues). The source is dual-licensed under [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE). The package artwork uses [Lucide icons](https://lucide.dev/license); see [artwork notices](assets/NOTICE.txt).
+
+## Connect with Rahul Chaube
+
+[Portfolio](https://www.rahulchaube1.com/) · [GitHub](https://github.com/Rahulchaube1) · [LinkedIn](https://www.linkedin.com/in/rahulchaube1) · [Hugging Face](https://huggingface.co/oncody) · [X](https://x.com/RahulChaube_) · [EverestQ](https://www.everestqai.com/) · [Contact](https://www.rahulchaube1.com/contact)
+
+[Blyx website](https://www.blyx-lang.space/) · [BlyxTorch](https://www.blyx-lang.space/packages/blyxtorch) · [Handbook](https://doc.blyx-lang.space/) · [Community](https://www.blyx-lang.space/community)
+
+Support Rahul’s open-source work through [GitHub Sponsors](https://github.com/sponsors/Rahulchaube1) or [Buy Me a Coffee](https://buymeacoffee.com/rahulchaube).
