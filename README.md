@@ -6,6 +6,9 @@ Check required and extra fields in an already parsed object. This Blyx workflow 
 
 Rejecting unknown fields and enforcing required fields are independent policy choices. Return both diagnostics in one pass through the workflow. [JSON Schema, object properties](https://json-schema.org/understanding-json-schema/reference/object)
 
+<!-- blyx-repository-traffic -->
+[![GitHub views, clones, stars and forks for blyx-bulbul](https://raw.githubusercontent.com/Rahulchaube1/blyxxxx/refs/heads/codex/github-traffic/cards/blyx-bulbul.svg)](https://github.com/Rahulchaube1/blyxxxx/blob/codex/github-traffic/README.md#blyx-bulbul)
+
 ## Editor extension
 
 Install **RahulChaube.blyx-bulbul** to run the worked example and use the framework’s function completions in a Blyx file. Open an empty `.blyx` file, enter `blyx-bulbul-demo`, then choose **Blyx: Run File**. [Editor downloads](https://www.blyx-lang.space/packages/bulbul#editor) · [Download the extension](https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-bulbul-0.1.0.vsix) · [Starter with framework source](https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-bulbul-starter-0.1.0.zip)
