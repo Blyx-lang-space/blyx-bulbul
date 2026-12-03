@@ -1,0 +1,7 @@
+use batch;
+
+fn main() {
+    println!(bulbul_batch_header());
+    println!(bulbul_batch_record("1,9\t1,2\t1,2\t1.0"));
+    println!(bulbul_batch_record("1,9\t1\t1\t0.0"));
+}

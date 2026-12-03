@@ -1,0 +1,47 @@
+use std::cli;
+use std::text;
+use std::buffer;
+use bulbul;
+
+fn batch_numbers(raw: str) -> vector {
+    if raw == "[]" { return []; }
+    let parts = text_split(raw, ",");
+    let mut result = buffer_fill(args_len(parts), 0.0);
+    let mut i = 0;
+    while i < args_len(parts) {
+        let part = args_at(parts, i);
+        if !text_is_number(part) { return []; }
+        result = buffer_set(result, i, text_number(part));
+        i += 1;
+    }
+    result
+}
+
+pub fn bulbul_batch_header() -> str { "present\tallowed\trequired\tclosed" }
+
+// A leading zero marks success. Nonzero status identifies a recoverable input problem.
+pub fn bulbul_batch_record(row: str) -> vector {
+    let fields = text_split(row, "\t");
+    if args_len(fields) != 4 { return [-1]; }
+    let raw_present = text_trim(args_at(fields, 0));
+    let present = batch_numbers(raw_present);
+    if len(present) == 0 && raw_present != "[]" { return [1]; }
+    let raw_allowed = text_trim(args_at(fields, 1));
+    let allowed = batch_numbers(raw_allowed);
+    if len(allowed) == 0 && raw_allowed != "[]" { return [2]; }
+    let raw_required = text_trim(args_at(fields, 2));
+    let required = batch_numbers(raw_required);
+    if len(required) == 0 && raw_required != "[]" { return [3]; }
+    let raw_closed = text_trim(args_at(fields, 3));
+    if !text_is_number(raw_closed) { return [4]; }
+    let closed = text_number(raw_closed);
+    let result = bulbul_shape(present, allowed, required, closed);
+    if len(result) == 0 { return [-2]; }
+    let mut receipt = buffer_fill(len(result) + 1, 0.0);
+    let mut i = 0;
+    while i < len(result) {
+        receipt = buffer_set(receipt, i + 1, at(result, i));
+        i += 1;
+    }
+    receipt
+}
